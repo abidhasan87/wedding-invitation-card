@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Abid &amp; Nuha – Wedding Invitation</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Noto+Serif:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f0ec;--card:#fdfcf9;--green:#2c4630;--green2:#3d5e42;--gold:#b08d57;--line:#c9a46a;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--green);font-family:'Noto Serif',Georgia,serif;text-align:center;overflow-x:hidden;padding-bottom:env(safe-area-inset-bottom,0px)}
+body.locked{overflow:hidden;height:100%}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 12% 6%,#e3ead9 0,transparent 36%),radial-gradient(circle at 92% 96%,#eadfc6 0,transparent 38%);z-index:-1}
+svg.defs{position:absolute;width:0;height:0}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold),var(--green));z-index:60}
+#petals{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+
+/* decorative pieces */
+.corner{position:absolute;width:150px;height:150px;pointer-events:none;color:var(--green)}
+.corner.tl{top:0;left:0}.corner.tr{top:0;right:0;transform:scaleX(-1)}
+.corner.bl{bottom:0;left:0;transform:scaleY(-1)}.corner.br{bottom:0;right:0;transform:scale(-1,-1)}
+.sway{animation:sway 7s ease-in-out infinite alternate;transform-origin:0 0}
+@keyframes sway{to{rotate:2.5deg}}
+.divider{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--gold);margin:14px auto;max-width:280px}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--line))}
+.divider::after{transform:scaleX(-1)}
+.divider svg{width:34px;height:34px}
+.small{font-family:'Cormorant Garamond',serif;letter-spacing:.22em;color:var(--gold);font-size:13px;text-transform:uppercase}
+.gold{color:var(--gold);text-transform:uppercase;letter-spacing:.04em}
+.script{font-family:'Great Vibes',cursive;font-size:42px;color:var(--green);line-height:1.25;margin:8px 0}
+.amp{font-family:'Great Vibes',cursive;color:var(--gold);font-size:38px}
+h2{font-family:'Cormorant Garamond',serif;font-size:27px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin:0 0 6px}
+
+/* cover */
+.cover{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:30px;background:var(--bg);transition:opacity .9s,transform .9s}
+.cover.out{opacity:0;transform:scale(1.06);pointer-events:none}
+.cover .corner{width:min(46vw,210px);height:min(46vw,210px)}
+.cover h1{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(42px,12vw,58px);line-height:1.15;margin:0}
+.cover h1 i{display:block;font-size:.6em;color:var(--gold)}
+.cover .ci{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px}
+.cover .dt{letter-spacing:.2em;color:var(--gold);font-size:14px;text-transform:uppercase}
+.seal{width:92px;height:92px;margin-top:6px}
+.btn{display:inline-block;margin:20px 0 8px;padding:15px 40px;border:0;border-radius:40px;background:var(--green);color:#fff;font:inherit;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;text-decoration:none;box-shadow:0 6px 18px rgba(44,70,48,.25);transition:transform .2s,background .2s}
+.btn:hover{background:var(--green2);transform:translateY(-2px)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.cover .btn{margin-top:14px}
+
+/* sections */
+section{position:relative;max-width:480px;margin:0 auto;padding:28px 18px;min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+.hero{min-height:100svh;padding-top:30px}
+.arch{position:relative;width:100%;max-width:350px;margin:0 auto;padding:78px 22px 46px;border-radius:175px 175px 26px 26px;background:var(--card);border:2px solid var(--line);box-shadow:0 10px 34px rgba(44,70,48,.14);display:flex;flex-direction:column;align-items:center;gap:8px}
+.arch::before{content:"";position:absolute;inset:9px;border:1px solid var(--line);border-radius:166px 166px 18px 18px;pointer-events:none}
+.arch .corner{width:120px;height:120px}
+.arch .welcome{margin-top:6px}
+.names{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:600;letter-spacing:.08em;line-height:1.1}
+.names.long{font-size:23px;letter-spacing:.04em}
+.heart{color:var(--gold);font-size:22px;animation:beat 2.4s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+.hint{position:absolute;bottom:14px;left:0;right:0;color:var(--gold);font-size:26px;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(8px)}}
+
+.card{position:relative;background:var(--card);border:2px solid var(--line);border-radius:26px;padding:42px 20px 38px;box-shadow:0 10px 30px rgba(44,70,48,.12);overflow:hidden}
+.card::before{content:"";position:absolute;inset:8px;border:1px solid var(--line);border-radius:19px;pointer-events:none}
+.card>*{position:relative;z-index:1}
+.card>.corner{position:absolute;z-index:0}
+.parents{display:flex;justify-content:center;gap:16px;margin:16px 0 22px}
+.parents>div{flex:1;font-size:15px;line-height:1.9}
+.parents>div+div{border-left:1px solid var(--line)}
+.parents small{display:block;color:var(--gold);font-style:italic}
+.date{display:flex;justify-content:center;align-items:center;gap:14px;margin:14px 0}
+.date b{font-family:'Cormorant Garamond',serif;font-size:80px;font-weight:600;line-height:1}
+.date div{border-left:1px solid var(--green);padding-left:14px;text-align:left;font-size:20px;line-height:1.7}
+.cd{display:flex;justify-content:center;gap:10px;margin:10px 0 22px}
+.cd div{min-width:64px;padding:10px 4px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.cd b{display:block;font-size:24px}.cd span{font-size:11px;color:var(--gold);text-transform:uppercase}
+.cal{background:var(--green);color:#fff;border-radius:18px;padding:20px 12px;margin-top:10px;background-image:radial-gradient(circle at 100% 0,rgba(176,141,87,.35),transparent 45%)}
+.cal h3{font-family:'Great Vibes',cursive;font-weight:400;font-size:32px;margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px 0;font-size:15px}
+.grid .h{font-size:12px;opacity:.7;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.4);margin-bottom:6px}
+.grid .d{width:32px;height:32px;line-height:32px;margin:0 auto}
+.grid .on{background:#fff;color:var(--green);border-radius:50%;font-weight:700;animation:beat 1.8s ease-in-out infinite}
+a.link{display:inline-block;margin-top:16px;color:var(--green);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:5px;font-size:18px}
+.mapbox{position:relative;height:300px;border-radius:22px;overflow:hidden;border:2px solid var(--line);outline:6px solid var(--card);background:var(--card);display:flex;align-items:center;justify-content:center;margin:16px 0;box-shadow:0 8px 24px rgba(44,70,48,.15)}
+.mapbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.mapbox p{margin:0;padding:20px;color:var(--gold)}
+.addr{font-size:14px;line-height:1.8;margin:6px 0}
+.venue .corner{width:110px;height:110px}
+.venue .corner.tl,.venue .corner.tr{top:10px}.venue .corner.bl,.venue .corner.br{bottom:10px}
+footer{padding:50px 20px 60px;color:var(--gold);font-family:'Great Vibes',cursive;font-size:32px}
+footer svg{display:block;margin:0 auto 6px;width:60px;height:60px}
+
+.rv{opacity:0;transform:translateY(30px);transition:opacity .9s ease,transform .9s ease;transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body class="locked">
+
+<svg class="defs" aria-hidden="true">
+  <defs>
+    <symbol id="leaf" viewBox="0 0 20 40"><path d="M10 0C20 12 20 28 10 40 0 28 0 12 10 0Z" fill="currentColor"/></symbol>
+    <symbol id="flower" viewBox="0 0 60 60">
+      <g fill="#b08d57" opacity=".92">
+        <ellipse cx="30" cy="14" rx="9" ry="14"/><ellipse cx="30" cy="14" rx="9" ry="14" transform="rotate(72 30 30)"/>
+        <ellipse cx="30" cy="14" rx="9" ry="14" transform="rotate(144 30 30)"/><ellipse cx="30" cy="14" rx="9" ry="14" transform="rotate(216 30 30)"/>
+        <ellipse cx="30" cy="14" rx="9" ry="14" transform="rotate(288 30 30)"/>
+      </g>
+      <g fill="#f4e6c8"><ellipse cx="30" cy="18" rx="4.5" ry="9"/><ellipse cx="30" cy="18" rx="4.5" ry="9" transform="rotate(72 30 30)"/><ellipse cx="30" cy="18" rx="4.5" ry="9" transform="rotate(144 30 30)"/><ellipse cx="30" cy="18" rx="4.5" ry="9" transform="rotate(216 30 30)"/><ellipse cx="30" cy="18" rx="4.5" ry="9" transform="rotate(288 30 30)"/></g>
+      <circle cx="30" cy="30" r="5" fill="#2c4630"/>
+    </symbol>
+    <symbol id="spray" viewBox="0 0 150 150">
+      <g class="sway">
+        <path d="M0 6C50 8 100 40 112 110" fill="none" stroke="#2c4630" stroke-width="2" opacity=".7"/>
+        <path d="M6 0C8 50 40 100 110 112" fill="none" stroke="#2c4630" stroke-width="2" opacity=".5"/>
+        <g fill="#2c4630" opacity=".78">
+          <use href="#leaf" x="30" y="4" width="14" height="28" transform="rotate(-62 37 18)"/>
+          <use href="#leaf" x="58" y="18" width="14" height="28" transform="rotate(-40 65 32)"/>
+          <use href="#leaf" x="82" y="48" width="14" height="28" transform="rotate(-18 89 62)"/>
+          <use href="#leaf" x="98" y="82" width="14" height="28" transform="rotate(-4 105 96)"/>
+          <use href="#leaf" x="4" y="30" width="14" height="28" transform="rotate(-28 11 44)"/>
+          <use href="#leaf" x="18" y="62" width="14" height="28" transform="rotate(-50 25 76)"/>
+        </g>
+        <g fill="#6f8f6a" opacity=".7">
+          <use href="#leaf" x="44" y="24" width="10" height="20" transform="rotate(-80 49 34)"/>
+          <use href="#leaf" x="70" y="42" width="10" height="20" transform="rotate(-60 75 52)"/>
+          <use href="#leaf" x="14" y="46" width="10" height="20" transform="rotate(-10 19 56)"/>
+        </g>
+        <use href="#flower" x="2" y="2" width="52" height="52"/>
+        <use href="#flower" x="48" y="40" width="30" height="30"/>
+        <use href="#flower" x="86" y="86" width="24" height="24"/>
+        <circle cx="68" cy="18" r="3" fill="#b08d57"/><circle cx="96" cy="58" r="3" fill="#b08d57"/><circle cx="22" cy="86" r="3" fill="#b08d57"/>
+      </g>
+    </symbol>
+    <symbol id="orn" viewBox="0 0 40 40">
+      <g fill="#b08d57"><path d="M20 4c3 6 3 10 0 16-3-6-3-10 0-16Z"/><path d="M20 36c3-6 3-10 0-16-3 6-3 10 0 16Z"/><path d="M4 20c6-3 10-3 16 0-6 3-10 3-16 0Z"/><path d="M36 20c-6 3-10 3-16 0 6-3 10-3 16 0Z"/><circle cx="20" cy="20" r="3" fill="#2c4630"/></g>
+    </symbol>
+  </defs>
+</svg>
+
+<div id="bar"></div>
+<canvas id="petals" aria-hidden="true"></canvas>
+
+<div class="cover" id="cover">
+  <svg class="corner tl"><use href="#spray"/></svg>
+  <svg class="corner br"><use href="#spray"/></svg>
+  <svg class="seal" viewBox="0 0 92 92" aria-hidden="true"><circle cx="46" cy="46" r="43" fill="none" stroke="#c9a46a" stroke-width="1.5"/><circle cx="46" cy="46" r="37" fill="none" stroke="#c9a46a" stroke-width=".8" stroke-dasharray="2 4"/><text x="46" y="57" text-anchor="middle" font-family="Great Vibes,cursive" font-size="34" fill="#2c4630">A&amp;N</text></svg>
+  <div class="ci">Cordially Invites</div>
+  <h1>Abid Hasan<i>&amp;</i>Meftahul Jannat Nuha</h1>
+  <div class="dt">December 19, 2026</div>
+  <button class="btn" id="openBtn" type="button">Open</button>
+</div>
+
+<section class="hero">
+  <div class="arch rv">
+    <svg class="corner tl" style="top:34px;left:6px;width:90px;height:90px"><use href="#spray"/></svg>
+    <svg class="corner tr" style="top:34px;right:6px;width:90px;height:90px"><use href="#spray"/></svg>
+    <svg width="40" height="40" aria-hidden="true"><use href="#orn"/></svg>
+    <div class="small welcome">Welcome to our wedding</div>
+    <div class="heart">♥</div>
+    <div class="names">ABID HASAN</div>
+    <div class="amp">&amp;</div>
+    <div class="names long">MEFTAHUL JANNAT NUHA</div>
+    <div class="divider"><svg><use href="#orn"/></svg></div>
+    <div class="small">December 19 · 2026</div>
+    <svg class="corner bl" style="bottom:10px;left:6px;width:80px;height:80px"><use href="#spray"/></svg>
+    <svg class="corner br" style="bottom:10px;right:6px;width:80px;height:80px"><use href="#spray"/></svg>
+  </div>
+  <div class="hint">⌄</div>
+</section>
+
+<section>
+  <div class="card">
+    <svg class="corner tl"><use href="#spray"/></svg><svg class="corner br"><use href="#spray"/></svg>
+    <h2>Ceremony Info</h2>
+    <div class="divider"><svg><use href="#orn"/></svg></div>
+    <div class="parents">
+      <div><small>Mr. &amp; Mrs.</small><b>Aminur Khan</b><br><b>Arifa</b></div>
+      <div><small>Mr. &amp; Mrs.</small><b>Shah Alom</b><br><b>Mahabuba Sultana</b></div>
+    </div>
+    <div class="gold" style="font-size:20px;line-height:1.6">We joyfully announce<br>the wedding of our children</div>
+    <div class="script">Abid Hasan</div>
+    <div class="small">Groom</div>
+    <div class="amp">&amp;</div>
+    <div class="script">Meftahul Jannat Nuha</div>
+    <div class="small">Bride</div>
+  </div>
+</section>
+
+<section>
+  <div class="card">
+    <svg class="corner tr"><use href="#spray"/></svg><svg class="corner bl"><use href="#spray"/></svg>
+    <h2>Reception Info</h2>
+    <div class="divider"><svg><use href="#orn"/></svg></div>
+    <div class="gold" style="font-weight:700">The reception will take place at:</div>
+    <p style="font-weight:700;margin:14px 0 0">1:00 PM – 4:00 PM &nbsp;&nbsp; SATURDAY</p>
+    <div class="date"><b>19</b><div>DECEMBER<br>2026</div></div>
+    <div class="gold" style="font-size:22px">Countdown</div>
+    <div class="cd" id="cd"><div><b>--</b><span>Days</span></div><div><b>--</b><span>Hours</span></div><div><b>--</b><span>Min</span></div><div><b>--</b><span>Sec</span></div></div>
+    <div class="cal"><h3>December 2026</h3><div class="grid" id="grid"></div></div>
+    <a class="link" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Abid+%26+Nuha+Wedding&dates=20261219T070000Z/20261219T100000Z&location=The+Cafe+Rio+Ltd.+(Uttara+Branch),+Uttara,+Dhaka">Add to Calendar</a>
+  </div>
+</section>
+
+<section class="venue">
+  <svg class="corner tl"><use href="#spray"/></svg><svg class="corner tr"><use href="#spray"/></svg>
+  <svg class="corner bl"><use href="#spray"/></svg><svg class="corner br"><use href="#spray"/></svg>
+  <h2>Wedding Reception Venue</h2>
+  <div class="divider"><svg><use href="#orn"/></svg></div>
+  <div class="gold" style="font-size:15px">The Cafe Rio Ltd. (Uttara Branch)</div>
+  <div class="mapbox">
+    <p>📍 The Cafe Rio Ltd. (Uttara Branch)<br>Jashimuddin Avenue, Uttara, Dhaka</p>
+    <iframe title="Venue map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=The+Cafe+Rio+Ltd+Uttara+Branch+Dhaka&amp;output=embed"></iframe>
+  </div>
+  <div class="addr">5th Floor (Lift-5), KFC Building,<br>House # 6, Road # 2, Sector # 3,<br>Jashimuddin Avenue, Uttara, Dhaka-1230</div>
+  <a class="link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=The+Cafe+Rio+Ltd+Uttara+Branch+Dhaka">Open in Google Maps</a><br>
+  <a class="link" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=The+Cafe+Rio+Ltd+Uttara+Branch+Dhaka">➤ Get directions</a>
+</section>
+
+<footer><svg aria-hidden="true"><use href="#orn"/></svg>Reception to follow</footer>
+
+<script>
+(function(){
+  /* calendar */
+  var h='';['Mo','Tu','We','Th','Fr','Sa','Su'].forEach(function(d){h+='<div class="h">'+d+'</div>'});
+  var first=(new Date(2026,11,1).getDay()+6)%7;
+  for(var i=0;i<first;i++)h+='<div></div>';
+  for(var d=1;d<=31;d++)h+='<div class="d'+(d===19?' on':'')+'">'+(d===19?'♥ ':'')+d+'</div>';
+  document.getElementById('grid').innerHTML=h;
+
+  /* countdown */
+  var target=new Date('2026-12-19T13:00:00+06:00').getTime(),cd=document.getElementById('cd');
+  function tick(){
+    var s=Math.max(0,Math.floor((target-Date.now())/1000)),v=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60],b=cd.querySelectorAll('b');
+    for(var i=0;i<4;i++)b[i].textContent=v[i];
+  }
+  tick();setInterval(tick,1000);
+
+  /* open cover */
+  document.getElementById('openBtn').onclick=function(){
+    var c=document.getElementById('cover');c.classList.add('out');
+    document.body.classList.remove('locked');window.scrollTo(0,0);
+    setTimeout(function(){c.style.display='none'},900);
+  };
+
+  /* progress bar */
+  var bar=document.getElementById('bar');
+  addEventListener('scroll',function(){var m=document.documentElement.scrollHeight-innerHeight;bar.style.width=(m>0?scrollY/m*100:0)+'%'},{passive:true});
+
+  /* reveal */
+  var els=document.querySelectorAll('.card>*:not(.corner),.venue>*:not(.corner),footer,.rv');
+  els.forEach(function(el,i){el.classList.add('rv');el.style.setProperty('--d',(i%6*0.1)+'s')});
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+    els.forEach(function(el){io.observe(el)});
+  }else els.forEach(function(el){el.classList.add('in')});
+
+  /* falling petals */
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var cv=document.getElementById('petals'),cx=cv.getContext('2d'),W,H,P=[];
+  function size(){W=cv.width=innerWidth;H=cv.height=innerHeight}
+  size();addEventListener('resize',size);
+  var cols=['#e8d3a6','#d9b87a','#b08d57','#9db596'];
+  for(var i=0;i<18;i++)P.push({x:Math.random()*W,y:Math.random()*H,r:4+Math.random()*5,s:.3+Math.random()*.6,a:Math.random()*6,v:.01+Math.random()*.02,c:cols[i%4]});
+  (function draw(){
+    cx.clearRect(0,0,W,H);
+    P.forEach(function(p){
+      p.y+=p.s;p.a+=p.v;p.x+=Math.sin(p.a)*.6;
+      if(p.y>H+10){p.y=-10;p.x=Math.random()*W}
+      cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.globalAlpha=.55;cx.fillStyle=p.c;
+      cx.beginPath();cx.ellipse(0,0,p.r,p.r*.5,0,0,6.283);cx.fill();cx.restore();
+    });
+    requestAnimationFrame(draw);
+  })();
+})();
+</script>
+</body>
+</html>
