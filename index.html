@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Abid &amp; Nuha – Wedding Invitation</title>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Noto+Serif:wght@400;700&display=swap" rel="stylesheet">
+<title>Abid &amp; Nuha – Wedding Reception</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Noto+Serif:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f4f0ec;--card:#fdfcf9;--green:#2c4630;--green2:#3d5e42;--gold:#b08d57;--line:#c9a46a;color-scheme:light}
 *{box-sizing:border-box}
@@ -105,6 +105,8 @@ section{z-index:2;height:auto;min-height:100svh;justify-content:flex-start;paddi
 .arch::before{border-radius:190px 190px 36px 36px}
 .arch .corner{opacity:.82;z-index:0;filter:saturate(1.22) drop-shadow(0 2px 3px rgba(48,65,42,.16))}
 .arch>*:not(.corner){position:relative;z-index:1}
+.arch .bismillah{position:absolute;top:48px;left:18px;right:18px;z-index:2;margin:0;font-size:clamp(25px,6vw,32px);font-weight:400;color:#8c7957;text-shadow:none}
+.arch>.corner.tl,.arch>.corner.tr{top:12px!important;width:66px!important;height:66px!important}
 .names{font-size:clamp(27px,7vw,38px);overflow-wrap:anywhere}
 .names.long{font-size:clamp(19px,5.5vw,27px)}
 .script{font-size:clamp(31px,8vw,42px);line-height:1.3;overflow-wrap:anywhere;max-width:100%}
@@ -150,6 +152,9 @@ footer{position:relative;z-index:2}
 .card .parents b{font-size:.92em}
 .cover h1{font-size:clamp(37px,10vw,52px)}
 .small{font-size:12px}
+.bismillah{font-family:'Amiri',serif;direction:rtl;unicode-bidi:isolate;font-size:clamp(28px,7vw,36px);font-weight:400;line-height:1.65;letter-spacing:0;color:#8c7957;margin:0 0 5px;text-align:center;text-shadow:none}
+.bismillah::after{content:'';display:block;width:clamp(74px,22vw,112px);height:1px;margin:3px auto 0;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.cover .bismillah{position:absolute;top:max(82px,calc(env(safe-area-inset-top) + 52px));left:18px;right:18px;z-index:2;font-size:clamp(29px,7.4vw,38px);color:#8c7957;font-weight:400;text-shadow:none;margin:0}
 </style>
 </head>
 <body class="locked">
@@ -194,8 +199,9 @@ footer{position:relative;z-index:2}
 <div class="cover" id="cover">
   <svg class="corner tl"><use href="#spray"/></svg>
   <svg class="corner br"><use href="#spray"/></svg>
+  <div class="bismillah" lang="ar" dir="rtl">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
   <svg class="seal" viewBox="0 0 92 92" aria-hidden="true"><circle cx="46" cy="46" r="43" fill="none" stroke="#c9a46a" stroke-width="1.5"/><circle cx="46" cy="46" r="37" fill="none" stroke="#c9a46a" stroke-width=".8" stroke-dasharray="2 4"/><text x="46" y="57" text-anchor="middle" font-family="Great Vibes,cursive" font-size="34" fill="#2c4630">A&amp;N</text></svg>
-  <div class="ci">Cordially Invites</div>
+  <div class="ci">Wedding Reception</div>
   <h1>Abid Hasan<i>&amp;</i>Meftahul Jannat Nuha</h1>
   <div class="dt">December 19, 2026</div>
   <button class="btn" id="openBtn" type="button">Open</button>
@@ -205,8 +211,9 @@ footer{position:relative;z-index:2}
   <div class="arch rv">
     <svg class="corner tl" style="top:34px;left:6px;width:90px;height:90px"><use href="#spray"/></svg>
     <svg class="corner tr" style="top:34px;right:6px;width:90px;height:90px"><use href="#spray"/></svg>
+    <div class="bismillah" lang="ar" dir="rtl">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
     <svg width="40" height="40" aria-hidden="true"><use href="#orn"/></svg>
-    <div class="small welcome">Welcome to our wedding</div>
+    <div class="small welcome">Welcome to our wedding reception</div>
     <div class="heart">♥</div>
     <div class="names">ABID HASAN</div>
     <div class="amp">&amp;</div>
@@ -222,7 +229,7 @@ footer{position:relative;z-index:2}
 <section id="ceremony">
   <div class="card">
     <svg class="corner tl"><use href="#spray"/></svg><svg class="corner br"><use href="#spray"/></svg>
-    <h2>Ceremony Info</h2>
+    <h2>Our Families</h2>
     <div class="divider"><svg><use href="#orn"/></svg></div>
     <div class="parents">
       <div><small>Mr. &amp; Mrs.</small><b>Aminur Khan</b><br><b>Arifa</b></div>
@@ -240,9 +247,9 @@ footer{position:relative;z-index:2}
 <section>
   <div class="card">
     <svg class="corner tr"><use href="#spray"/></svg><svg class="corner bl"><use href="#spray"/></svg>
-    <h2>Reception Info</h2>
+    <h2>Reception Details</h2>
     <div class="divider"><svg><use href="#orn"/></svg></div>
-    <div class="gold" style="font-weight:700">The reception will take place at:</div>
+    <div class="gold" style="font-weight:700">Please join us for the reception</div>
     <p style="font-weight:700;margin:14px 0 0">1:00 PM – 4:00 PM &nbsp;&nbsp; SATURDAY</p>
     <div class="date"><b>19</b><div>DECEMBER<br>2026</div></div>
     <div class="gold" style="font-size:22px">Countdown</div>
@@ -267,7 +274,7 @@ footer{position:relative;z-index:2}
   <a class="link" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=The+Cafe+Rio+Ltd+Uttara+Branch+Dhaka">➤ Get directions</a>
 </section>
 
-<footer><svg aria-hidden="true"><use href="#orn"/></svg>Reception to follow</footer>
+<footer><svg aria-hidden="true"><use href="#orn"/></svg>Thank you for celebrating with us</footer>
 
 <script>
 (function(){
