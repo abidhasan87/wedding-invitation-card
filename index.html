@@ -57,7 +57,7 @@ section{position:relative;width:100%;max-width:480px;margin:0 auto;padding:clamp
 .names.long{font-size:clamp(18px,5.6vw,23px);letter-spacing:.04em;overflow-wrap:anywhere}
 .heart{color:var(--gold);font-size:22px;animation:beat 2.4s ease-in-out infinite}
 @keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
-.hint{position:absolute;bottom:14px;left:0;right:0;color:var(--gold);font-size:26px;animation:bob 1.8s ease-in-out infinite}
+.hint{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;gap:10px;transform:translateX(-50%);padding:9px 18px;border:1px solid var(--line);border-radius:999px;background:rgba(255,254,250,.96);box-shadow:0 4px 14px rgba(44,70,48,.16);color:var(--green);font:600 13px/1.2 'Noto Serif',Georgia,serif;white-space:nowrap;text-decoration:none;transition:opacity .25s,visibility .25s}.hint b{font-size:23px;line-height:.8;color:var(--gold);animation:bob 1.4s ease-in-out infinite}.hint.hidden{opacity:0;visibility:hidden;pointer-events:none}body.locked .hint{display:none}
 @keyframes bob{50%{transform:translateY(8px)}}
 
 .card{position:relative;width:100%;background:var(--card);border:2px solid var(--line);border-radius:26px;padding:clamp(38px,8vw,48px) clamp(16px,5vw,24px) 42px;box-shadow:0 10px 30px rgba(44,70,48,.12);overflow:hidden}
@@ -130,7 +130,7 @@ h2{font-size:clamp(23px,6vw,30px);line-height:1.2}
 .addr{max-width:36ch;margin:10px auto;overflow-wrap:anywhere}
 .cover{justify-content:center}
 .cover .corner{opacity:.82;filter:saturate(1.25) drop-shadow(0 3px 5px rgba(48,65,42,.18))}
-.hint{bottom:18px;pointer-events:none}
+.hint{pointer-events:auto}
 /* Reveal transforms made tightly spaced text appear to collide during entry. */
 .rv,.rv.in{opacity:1;transform:none;transition:none;transition-delay:0s}
 @media(max-width:360px){.arch{min-height:calc(100svh - 48px);padding-left:16px;padding-right:16px}.parents>div{font-size:12px}.grid{gap:9px 0}.card{padding-left:14px;padding-right:14px}}
@@ -216,10 +216,10 @@ footer{position:relative;z-index:2}
     <svg class="corner bl" style="bottom:10px;left:6px;width:80px;height:80px"><use href="#spray"/></svg>
     <svg class="corner br" style="bottom:10px;right:6px;width:80px;height:80px"><use href="#spray"/></svg>
   </div>
-  <div class="hint">⌄</div>
+  <a class="hint" id="scrollHint" href="#ceremony" aria-label="Scroll down to see the ceremony information"><span>Scroll down</span><b aria-hidden="true">⌄</b></a>
 </section>
 
-<section>
+<section id="ceremony">
   <div class="card">
     <svg class="corner tl"><use href="#spray"/></svg><svg class="corner br"><use href="#spray"/></svg>
     <h2>Ceremony Info</h2>
@@ -292,6 +292,10 @@ footer{position:relative;z-index:2}
     document.body.classList.remove('locked');window.scrollTo(0,0);
     setTimeout(function(){c.style.display='none'},900);
   };
+
+  /* Floating scroll cue: show at the top, hide once the visitor scrolls. */
+  var hint=document.getElementById('scrollHint');
+  addEventListener('scroll',function(){hint.classList.toggle('hidden',scrollY>120)},{passive:true});
 
   /* progress bar */
   var bar=document.getElementById('bar');
