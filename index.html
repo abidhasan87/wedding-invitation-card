@@ -81,9 +81,12 @@ section{position:relative;width:100%;max-width:480px;margin:0 auto;padding:clamp
 .grid .d{width:min(32px,8vw);height:min(32px,8vw);line-height:min(32px,8vw);margin:0 auto}
 .grid .on{background:#fff;color:var(--green);border-radius:50%;font-weight:700;animation:beat 1.8s ease-in-out infinite}
 a.link{display:inline-block;margin-top:16px;color:var(--green);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:5px;font-size:18px}
-.mapbox{position:relative;height:300px;border-radius:22px;overflow:hidden;border:2px solid var(--line);outline:6px solid var(--card);background:var(--card);display:flex;align-items:center;justify-content:center;margin:16px 0;box-shadow:0 8px 24px rgba(44,70,48,.15)}
-.mapbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.mapbox p{margin:0;padding:20px;color:var(--gold)}
+.mapbox{position:relative;min-height:220px;border-radius:22px;overflow:hidden;border:2px solid var(--line);outline:4px solid var(--card);background:linear-gradient(145deg,#fffefa,#f0eee4);display:flex;align-items:center;justify-content:center;margin:16px 0;box-shadow:0 8px 24px rgba(44,70,48,.15)}
+.mapbox p{position:relative;z-index:1;margin:0;padding:28px 20px;color:var(--green);font-size:16px;line-height:1.8}
+.map-pin{display:block;font-size:34px;line-height:1;margin-bottom:10px}
+.venue h2{position:relative;z-index:2;width:min(100%,340px);margin:0 auto 6px;padding:12px 18px;background:rgba(247,245,239,.94);border-radius:12px;line-height:1.25;text-wrap:balance}
+.venue>.divider,.venue>.gold,.venue>.mapbox,.venue>.addr,.venue>.link{position:relative;z-index:2}
+.venue>.gold{max-width:34ch;margin:0 auto;line-height:1.5}
 .addr{font-size:14px;line-height:1.8;margin:6px 0}
 .venue .corner{width:110px;height:110px}
 .venue .corner.tl,.venue .corner.tr{top:10px}.venue .corner.bl,.venue .corner.br{bottom:10px}
@@ -281,9 +284,8 @@ footer{position:relative;z-index:2}
   <h2>Wedding Reception Venue</h2>
   <div class="divider"><svg><use href="#orn"/></svg></div>
   <div class="gold" style="font-size:15px">The Cafe Rio Ltd. (Uttara Branch)</div>
-  <div class="mapbox">
-    <p>📍 The Cafe Rio Ltd. (Uttara Branch)<br>Jashimuddin Avenue, Uttara, Dhaka</p>
-    <iframe title="Venue map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=The+Cafe+Rio+Ltd+Uttara+Branch+Dhaka&amp;output=embed"></iframe>
+  <div class="mapbox" aria-label="Venue location">
+    <p><span class="map-pin" aria-hidden="true">📍</span><strong>The Cafe Rio Ltd. (Uttara Branch)</strong><br>Jashimuddin Avenue, Uttara, Dhaka</p>
   </div>
   <div class="addr">5th Floor (Lift-5), KFC Building,<br>House # 6, Road # 2, Sector # 3,<br>Jashimuddin Avenue, Uttara, Dhaka-1230</div>
   <a class="link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=The+Cafe+Rio+Ltd+Uttara+Branch+Dhaka">Open in Google Maps</a><br>
